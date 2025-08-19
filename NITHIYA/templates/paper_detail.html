@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Paper Details</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #004080, #0073e6);
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      background: #ffffff;
+      margin: 50px auto;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      color: #004080;
+      margin-bottom: 30px;
+    }
+
+    .field {
+      display: flex;
+      margin-bottom: 15px;
+      padding: 10px;
+      border-left: 4px solid #0073e6;
+      background: #f4f9ff;
+      border-radius: 8px;
+    }
+
+    .label {
+      flex: 0 0 180px;
+      font-weight: 600;
+      color: #004080;
+    }
+
+    .value {
+      flex: 1;
+      color: #333;
+    }
+
+    .actions {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .actions a {
+      display: inline-block;
+      margin: 10px 15px;
+      padding: 12px 20px;
+      background: #004080;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .actions a:hover {
+      background: #002c66;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .actions i {
+      margin-right: 8px;
+    }
+
+    .status-buttons {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .status-buttons a {
+      font-size: 16px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .status-accept { background-color: #28a745; }
+    .status-reject { background-color: #dc3545; }
+    .status-pending { background-color: #ffc107; color: #333; }
+
+    .status-buttons a:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+      .field {
+        flex-direction: column;
+      }
+
+      .label {
+        margin-bottom: 5px;
+      }
+
+      .status-buttons {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>📄 Paper Submission Details</h2>
+
+  <div class="field"><div class="label">Paper ID:</div><div class="value">{{ paper.id }}</div></div>
+  <div class="field"><div class="label">Student ID:</div><div class="value">{{ paper.student_id }}</div></div>
+  <div class="field"><div class="label">Student Name:</div><div class="value">{{ paper.student_name }}</div></div>
+  <div class="field"><div class="label">Email:</div><div class="value">{{ paper.email }}</div></div>
+  <div class="field"><div class="label">College:</div><div class="value">{{ paper.college }}</div></div>
+  <div class="field"><div class="label">Stream:</div><div class="value">{{ paper.stream }}</div></div>
+  <div class="field"><div class="label">Course:</div><div class="value">{{ paper.course }}</div></div>
+  <div class="field"><div class="label">Title:</div><div class="value">{{ paper.title }}</div></div>
+  <div class="field"><div class="label">Abstract:</div><div class="value">{{ paper.abstract }}</div></div>
+  <div class="field"><div class="label">Status:</div><div class="value">{{ paper.status or 'Pending' }}</div></div>
+  <div class="field"><div class="label">Submitted On:</div><div class="value">{{ paper.submitted_on }}</div></div>
+
+  <div class="actions">
+  {% if paper.doc_upload_path %}
+  {% set fname = paper.doc_upload_path.split('/')[-1].split('\\')[-1] %}
+  <a href="{{ url_for('static', filename='uploads/' ~ fname) }}" target="_blank">
+    <i class="fas fa-eye"></i> View Document
+  </a>
+  <a href="{{ url_for('static', filename='uploads/' ~ fname) }}" download>
+    <i class="fas fa-download"></i> Download
+  </a>
+{% else %}
+  <p><i>No document available.</i></p>
+{% endif %}
+
+  
+  <a href="/admin-view"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+</div>
+
+
+  <div class="status-buttons">
+    <a href="/update-status/{{ paper.id }}/Accepted" class="status-accept" title="Accept"><i class="fas fa-check-circle"></i> Accept</a>
+    <a href="/update-status/{{ paper.id }}/Rejected" class="status-reject" title="Reject"><i class="fas fa-times-circle"></i> Reject</a>
+    <a href="/update-status/{{ paper.id }}/Pending" class="status-pending" title="Pending"><i class="fas fa-hourglass-half"></i> Pending</a>
+  </div>
+</div>
+
+</body>
+</html>
